@@ -64,7 +64,9 @@ setuptools.setup(
         "google-cloud-documentai>=2.29.2, <4.0.0",
         "google-cloud-storage>=1.31.0, <4.0.0",
         "google-cloud-vision>=2.7.0, <4.0.0",
-        "numpy>=1.23.5, <2.0.0",
+        # Keep Py3.8 on NumPy <2, allow >=2.2.6 on Py>=3.9 for memgraph compat
+        "numpy>=1.23.5, <2.0.0; python_version<'3.9'",
+        "numpy>=2.2.6; python_version>='3.9'",
         "intervaltree>=3.0.0",
         "pikepdf>=8.0.0, <9.0.0",
         "immutabledict>=2.0.0, <5.0.0",
