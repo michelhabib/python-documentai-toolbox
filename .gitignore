@@ -51,6 +51,8 @@ docs.metadata
 # Virtual environment
 env/
 venv/
+.venv/
+.venv312/
 
 # Test logs
 coverage.xml
