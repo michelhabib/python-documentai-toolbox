@@ -23,6 +23,18 @@ from typing import Iterable, List, Optional, Type
 import pandas as pd
 
 from google.cloud import documentai
+
+
+class _ToolboxDataFrame(pd.DataFrame):
+    """A pandas DataFrame with sensible cross-platform CSV defaults.
+
+    Ensures that to_csv defaults to LF ("\n") line endings so tests and
+    string comparisons are stable across operating systems.
+    """
+
+    def to_csv(self, *args, **kwargs):  # type: ignore[override]
+        kwargs.setdefault("lineterminator", "\n")
+        return super().to_csv(*args, **kwargs)
 from google.cloud.documentai_toolbox.constants import ElementWithLayout
 from google.cloud.documentai_toolbox.utilities import docai_utilities
 
@@ -59,7 +71,7 @@ class Table:
                 The DataFrame of the table.
         """
         if not self.body_rows:
-            return pd.DataFrame(columns=self.header_rows)
+            return _ToolboxDataFrame(columns=self.header_rows)
 
         columns = (
             pd.MultiIndex.from_arrays(self.header_rows)
@@ -67,7 +79,7 @@ class Table:
             else [None] * len(self.body_rows[0])
         )
 
-        return pd.DataFrame(self.body_rows, columns=columns)
+        return _ToolboxDataFrame(self.body_rows, columns=columns)
 
     def _extract_table_rows(
         self, table_rows: Iterable[documentai.Document.Page.Table.TableRow]
